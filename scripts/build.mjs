@@ -1,0 +1,12 @@
+import {cp, readdir, readFile, writeFile, mkdir} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+await mkdir('dist',{recursive:true});
+await cp('public','dist',{recursive:true});
+const files=(await readdir('public',{recursive:true,withFileTypes:true})).filter(x=>x.isFile()).map(x=>resolve(x.parentPath,x.name)).filter(x=>!x.endsWith('/sw.js')).sort();
+const hashes=await Promise.all(files.map(async p=>[p,createHash('sha256').update(await readFile(p)).digest('hex')]));
+const version=createHash('sha256').update(JSON.stringify(hashes.map(([p,h])=>[p.replace(resolve('public'),'') ,h]))).digest('hex').slice(0,12);
+const urls=['/',...files.map(x=>x.replace(resolve('public'),''))];
+const sw=await readFile('public/sw.js','utf8');
+await writeFile('dist/sw.js', sw.replace("'pixelclean-dev'","'pixelclean-"+version+"'").replace("['/','/index.html','/app.css','/core.js','/app.js','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/logo.svg','/samples/field-note.png']" , JSON.stringify(urls)));
+console.log('Built',files.length,'assets; cache',version);
