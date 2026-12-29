@@ -54,6 +54,8 @@ Open http://127.0.0.1:4173. Serve from HTTPS or localhost for the service worker
 
 ## Architecture
 
+![PixelClean architecture: seven browser-local transformation steps from raster input to download, plus service worker and offline static shell](docs/architecture.svg)
+
 ```mermaid
 flowchart LR
   A[Local raster file] --> B[Signature and bounded container inspection]
