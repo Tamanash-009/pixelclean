@@ -1,5 +1,7 @@
 # PixelClean
 
+[Live application](https://pixelclean-beta.vercel.app) · [Source repository](https://github.com/Tamanash-009/pixelclean)
+
 **Image privacy workbench — keep the image, not the extras.**
 
 PixelClean is a small local-first web app that reads common metadata containers, decodes accepted raster images, re-encodes their pixels through your browser's canvas, and checks the actual output bytes. Before sharing an image, you can inspect what was detected, choose a format, resize it and download a new copy. No account, remote upload, server API or image history.
@@ -64,6 +66,8 @@ This is a best-effort marker inspection and pixel re-encode, **not** full metada
 `npm test` runs parser/model tests with real synthetic binary fixtures. `python3 tests/browser.py` exercises the actual built app with Chromium and Pillow; its dependencies are Playwright and Pillow. Set `CHROMIUM_PATH` if the executable is installed in a nonstandard location. No third-party services are required.
 
 Verified in the current release: 17/17 Node parser/model checks, 23/23 actual Chromium checks and a successful production build. Browser checks include actual downloaded JPEG, PNG, WebP and independent Pillow metadata/alpha/orientation validation, offline cold reload and export, literal rejection of SVG and mobile widths 320, 390 and 768 px.
+
+Hosted verification: all 11 deployed static assets are byte-exact to the tested build. Signed-out hosted Chromium at 390 px: actual synthetic PNG marker inspection and downloaded re-encoded PNG, then a cold offline reload and downloaded JPEG. Same-origin requests and no uncaught page errors.
 
 No real user files or external endpoints are used in tests. Physical mobile install and cross-browser behavior require separate verification.
 
