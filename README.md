@@ -1,6 +1,6 @@
 # PixelClean
 
-[Live application](https://pixelclean-beta.vercel.app) · [Source repository](https://github.com/Tamanash-009/pixelclean)
+**[Launch PixelClean →](https://pixelclean-beta.vercel.app/)** · [Source repository](https://github.com/Tamanash-009/pixelclean) · Free, local-first, no sign-in
 
 **Image privacy workbench — keep the image, not the extras.**
 
@@ -10,15 +10,25 @@ PixelClean is a small local-first web app that reads common metadata containers,
 
 ![Desktop result with synthetic sample](docs/previews/desktop-result.png)
 
-<details><summary>Mobile workspace</summary>
-
-![Mobile workspace](docs/previews/mobile-workspace.png)
-
-</details>
+<img src="docs/previews/mobile-workspace.png" width="390" alt="Actual PixelClean mobile image inspection workspace" />
 
 ## Why it exists
 
 Image sharing can inadvertently preserve descriptive fields, geolocation in EXIF or embedded creator metadata. PixelClean gives the user a narrow, understandable workflow with a clear before/after marker report. It is deliberately not a forensic anonymizer.
+
+## Who it helps
+
+| Audience | Practical benefit |
+| --- | --- |
+| Students and applicants | Prepare a photo or scanned image before attaching it to a form. |
+| Content creators and community teams | Inspect and re-encode images before public sharing. |
+| Everyday image sharers | Review recognizable metadata and download a separate copy while keeping the original unchanged. |
+
+## Try it in 60 seconds
+
+1. Open the [live app](https://pixelclean-beta.vercel.app/) and load the fictional demo or select a supported image.
+2. Inspect the metadata marker inventory and choose the desired output format and size.
+3. Re-encode, compare the output report, then download and independently inspect the copy before sharing.
 
 ## Features
 
